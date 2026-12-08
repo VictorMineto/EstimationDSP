@@ -14,6 +14,10 @@ $$S_y(\nu)=\sigma_b^2|H(e^{j2\pi\nu})|^2$$
 
 The conjugate poles have magnitude approximately 0.99045, producing two narrow resonances near **±0.375 cycles/sample**.
 
+![Two-sided spectral estimates](assets/ar2_spectra.svg)
+
+*Numerical illustration generated independently using the same estimator definitions (JavaScript simulation, seed 42). The MATLAB/Octave script exports its own figures when run.*
+
 ## Spectral estimators
 
 | Method | Implementation | Main trade-off |
@@ -29,6 +33,17 @@ The lag window retains delays from -16 to +16. The smoothing kernel is [0.1, 0.2
 1,000 independent AR(2) realizations are generated for each sample size (128, 256, 512 and 1024). An initial 1,500-sample transient is discarded. Bias and sample variance are evaluated at the frequency bin nearest the theoretical resonance (0.375 cycles/sample for all four sizes).
 
 The experiment illustrates the bias-variance trade-off: a fixed lag window reduces variance as N grows but retains smoothing bias; the raw periodogram is asymptotically unbiased but not consistent. A fixed five-bin smoothing kernel reduces variance without making the estimator consistent.
+
+### Example Monte Carlo results
+
+Independent numerical reproduction (1,000 trials per size). Bias is normalized by the analytical PSD at 0.375; variance by its square. These are not outputs from an Octave execution.
+
+| N | Correlogram bias | Raw bias | Smoothed bias | Correlogram variance | Raw variance | Smoothed variance |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128 | -0.931 | -0.587 | -0.809 | 0.002 | 0.159 | 0.026 |
+| 256 | -0.925 | -0.338 | -0.655 | 0.002 | 0.453 | 0.076 |
+| 512 | -0.928 | -0.174 | -0.487 | 0.001 | 0.678 | 0.126 |
+| 1024 | -0.927 | -0.123 | -0.292 | 0.001 | 0.803 | 0.178 |
 
 ## Run locally
 
